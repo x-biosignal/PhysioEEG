@@ -1,0 +1,21 @@
+test_that("a tagged EEG clock survives filtering, referencing, epoching and ERP", {
+  t <- (0:999) / 100
+  z <- sin(2*pi*10*t) + 0.2*cos(2*pi*29*t)
+  x <- PhysioExperiment(assays = list(raw = cbind(z, -z)), samplingRate = 200)
+  x <- PhysioExperiment::setAssaySamplingRate(x, "raw", 100)
+  y <- do.call(eegFilter, list(x, highcut = 20, order = 31))
+  y <- eegRereference(y, assay_name = "filtered")
+  y <- eegEpoch(y, data.frame(onset_sec = c(2, 4)), limits = c(-0.2, 0.8),
+                assay_name = "rereferenced")
+  y <- eegQEEG(y, window_sec = 1, assay_name = "rereferenced")
+  p <- PhysioExperiment::provenance(y)
+  expect_equal(p$activity, c("eegFilter", "eegRereference", "eegEpoch", "eegQEEG"))
+  expect_equal(p$package, rep("PhysioEEG", 4))
+  expect_equal(p$used, c("raw", "filtered", "rereferenced", "rereferenced"))
+  expect_equal(p$generated, c("filtered", "rereferenced", "epoched", "qeeg"))
+  expect_equal(unname(PhysioExperiment::assaySamplingRates(y)), rep(100, 3))
+  expect_equal(dim(S4Vectors::metadata(y)$epoched), c(101, 2, 2))
+  expect_equal(eegERPmeasure(y, c(20, 120)), eegERPmeasure(y, c(20, 120), assay_name = "epoched"))
+  expect_match(p$params_json[4], '"window_samples":100', fixed = TRUE)
+  expect_match(p$params_json[4], '"alpha":[8,13]', fixed = TRUE)
+})
