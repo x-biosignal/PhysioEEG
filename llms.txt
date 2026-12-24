@@ -46,7 +46,10 @@ clean <- eegPreprocess(raw, lowcut = 1, highcut = 40, verbose = FALSE)
 # Epoched EEG with embedded ERP components: detect and measure the P300
 pe <- make_eeg_erp(n_epochs = 40, n_channels = 19, sr = 250)
 components <- eegERPdetect(pe, component = "P300")
-measures <- eegERPmeasure(pe, window = c(0.25, 0.5))
+# Window limits and peak latencies are in milliseconds.
+measures <- eegERPmeasure(pe, window = c(250, 500), method = "peak")
+stopifnot(all(measures$latency_ms >= 250 & measures$latency_ms <= 500),
+          identical(measures$amplitude, components$amplitude))
 
 # Inspect the detected component (peak amplitude and latency per channel)
 components

@@ -1,5 +1,59 @@
 # Changelog
 
+## PhysioEEG 0.8.0
+
+- Filtering, re-referencing, epoching and ERP measurements follow the
+  selected sampling grid. Processing history records the software, input
+  and output, retained event samples, and the actual Welch bands and
+  window sizes.
+
+- [`eegQEEG()`](https://x-biosignal.github.io/PhysioEEG/reference/eegQEEG.md)
+  and
+  [`eegWPLI()`](https://x-biosignal.github.io/PhysioEEG/reference/eegWPLI.md)
+  respect per-assay sampling rates. For odd Welch windows at half
+  overlap,
+  [`eegQEEG()`](https://x-biosignal.github.io/PhysioEEG/reference/eegQEEG.md)
+  now rounds the number of overlapping samples down, consistently with
+  PhysioAnalysis.
+
+- [`eegSTFT()`](https://x-biosignal.github.io/PhysioEEG/reference/eegSTFT.md)
+  rejects windows with zero energy or more samples than the signal. In
+  particular, a two-sample symmetric Hann window previously returned an
+  entire spectrogram of undefined values.
+
+- [`eegMultitaper()`](https://x-biosignal.github.io/PhysioEEG/reference/eegMultitaper.md)
+  now reports one-sided density in squared input units per Hz. Interior
+  bins double relative to earlier versions. DC and the even-length
+  Nyquist bin retain their values. Odd-length records now use the actual
+  Fourier frequencies and include the last bin’s partner.
+
+- [`eegQEEG()`](https://x-biosignal.github.io/PhysioEEG/reference/eegQEEG.md)
+  integrates the one-sided Welch density in squared input units. Earlier
+  versions scaled absolute powers with window duration and counted
+  shared band edges twice. Recompute stored powers and relative band
+  fractions when comparing results across versions. The last positive
+  frequency of odd-length Welch windows now includes its
+  negative-frequency partner.
+
+- After
+  [`eegEpoch()`](https://x-biosignal.github.io/PhysioEEG/reference/eegEpoch.md),
+  [`eegERPmeasure()`](https://x-biosignal.github.io/PhysioEEG/reference/eegERPmeasure.md)
+  now measures the recorded epochs and uses the sampled start time in
+  milliseconds by default. Previously it could report the beginning of
+  the continuous recording as an ERP. An explicit assay name or start
+  time still takes precedence.
+
+- ERP measurement, detection, latency and baseline windows now exclude
+  samples before an off-grid start. Empty windows and non-finite values
+  in the measurement window give explicit errors. Adaptive measurements
+  use samples within 25 ms of the peak.
+
+- [`eegERPbaseline()`](https://x-biosignal.github.io/PhysioEEG/reference/eegERPbaseline.md)
+  and
+  [`eegERPdifference()`](https://x-biosignal.github.io/PhysioEEG/reference/eegERPdifference.md)
+  now expose their named output assays for downstream processing. The
+  existing metadata keys remain available.
+
 ## PhysioEEG 0.7.16
 
 ### Documentation
@@ -296,7 +350,7 @@ stack.
   Donoghue 2020): per-channel aperiodic exponent / offset / knee plus
   separated oscillatory peaks, ready for a topomap or a qEEG biomarker.
   Delegates the fit to
-  [`PhysioAnalysis::specparam()`](https://x-biosignal.r-universe.dev/PhysioAnalysis/reference/specparam.html).
+  [`PhysioAnalysis::specparam()`](https://rdrr.io/pkg/PhysioAnalysis/man/specparam.html).
 - [`eegPAC()`](https://x-biosignal.github.io/PhysioEEG/reference/eegPAC.md)
   and
   [`eegComodulogram()`](https://x-biosignal.github.io/PhysioEEG/reference/eegComodulogram.md)

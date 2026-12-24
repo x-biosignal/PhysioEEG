@@ -1,9 +1,11 @@
 # Quantitative EEG (QEEG) Analysis
 
 Computes absolute and relative spectral band powers for each channel
-using Welch's method (windowed FFT averaging). Results are stored as a
-new assay (channels x bands matrix of absolute power) and as relative
-power in `metadata(x)$qeeg`.
+using Welch's method (windowed FFT averaging). Absolute power is the
+integral of the one-sided power spectral density, in squared input
+units. Relative power divides each band by the sum over the requested
+bands per channel. A channel with zero total band power has zero
+relative powers.
 
 ## Usage
 
@@ -29,33 +31,35 @@ eegQEEG(
   Named list of frequency bands. Each element is a numeric vector of
   length 2 specifying the lower and upper frequency in Hz. Defaults to
   standard EEG bands: delta (1-4), theta (4-8), alpha (8-13), beta
-  (13-30), gamma (30-50).
+  (13-30), gamma (30-50). Limits are inclusive, except that a bin shared
+  by adjacent bands belongs to the band starting at that frequency.
+  Intentionally overlapping intervals can count the same bins more than
+  once.
 
 - window_sec:
 
-  Window length in seconds for Welch's method (default: 2).
+  Window length in seconds for Welch's method (default: 2). Capped at
+  the recording length. At least four samples are required.
 
 - overlap:
 
-  Overlap fraction between windows, 0 to 1 (default: 0.5).
+  Overlap fraction between windows, 0 to 1 (default: 0.5). At half
+  overlap, odd windows share the rounded-down number of samples.
 
 - assay_name:
 
-  Name of the input assay. If `NULL`, the default assay is used.
+  Name of the input assay. If `NULL`, the default assay is used. Its
+  sampling rate tag takes precedence over the main rate.
 
 - output_assay:
 
-  Name of the assay to store absolute power results (default: `"qeeg"`).
+  Reserved for compatibility. Results are stored in metadata.
 
 ## Value
 
-Modified PhysioExperiment with:
-
-- Absolute power matrix (n_channels x n_bands) in `output_assay`
-
-- Band definitions and relative power in `metadata(x)$qeeg`, a list
-  containing `bands`, `absolute_power`, `relative_power`, `band_names`,
-  `window_sec`, and `overlap`.
+Modified PhysioExperiment with `metadata(x)$qeeg` containing
+channels-by-bands matrices `absolute_power` and `relative_power`,
+`bands`, `band_names`, the requested `window_sec` and `overlap`.
 
 ## References
 
@@ -81,23 +85,23 @@ pe_qeeg <- eegQEEG(pe)
 qeeg_info <- S4Vectors::metadata(pe_qeeg)$qeeg
 print(qeeg_info$relative_power)
 #>           delta      theta      alpha       beta       gamma
-#>  [1,] 0.5954706 0.04304591 0.29414593 0.06227962 0.005057907
-#>  [2,] 0.5634851 0.07171742 0.30719517 0.05157654 0.006025819
-#>  [3,] 0.4744163 0.05540047 0.41891176 0.04610726 0.005164219
-#>  [4,] 0.3812155 0.06129063 0.50208595 0.04923432 0.006173583
-#>  [5,] 0.5089776 0.05274212 0.40125524 0.03211365 0.004911432
-#>  [6,] 0.5611147 0.05214036 0.36220007 0.01972321 0.004821617
-#>  [7,] 0.5156311 0.04201829 0.41134118 0.02504950 0.005959922
-#>  [8,] 0.4725432 0.07901882 0.41077332 0.02905529 0.008609424
-#>  [9,] 0.6196409 0.06051027 0.29009771 0.02257753 0.007173592
-#> [10,] 0.6511383 0.05000766 0.26404149 0.02722915 0.007583403
-#> [11,] 0.6283563 0.09565181 0.23094485 0.03471872 0.010328280
-#> [12,] 0.6981922 0.08997026 0.16072007 0.04090029 0.010217171
-#> [13,] 0.7981662 0.07503894 0.08639502 0.03330469 0.007095153
-#> [14,] 0.6547896 0.10643764 0.15598788 0.07088903 0.011895825
-#> [15,] 0.7011096 0.09784320 0.11610948 0.07523716 0.009700563
-#> [16,] 0.7317927 0.08424687 0.12074257 0.05580485 0.007413004
-#> [17,] 0.6913388 0.06266133 0.16300996 0.07695943 0.006030498
-#> [18,] 0.6110704 0.06133510 0.21951613 0.09910003 0.008978304
-#> [19,] 0.6688057 0.06392462 0.19725216 0.06445321 0.005564346
+#>  [1,] 0.5960914 0.03982329 0.29628518 0.06269406 0.005106085
+#>  [2,] 0.5582275 0.06918424 0.31365735 0.05274691 0.006184038
+#>  [3,] 0.4713353 0.05301947 0.42385749 0.04655525 0.005232540
+#>  [4,] 0.3725428 0.06013417 0.51100500 0.05001996 0.006298065
+#>  [5,] 0.5067766 0.05000864 0.40583685 0.03239184 0.004986106
+#>  [6,] 0.5535941 0.05126579 0.37016992 0.02002715 0.004942995
+#>  [7,] 0.5145109 0.04024855 0.41420646 0.02501478 0.006019301
+#>  [8,] 0.4649546 0.07765970 0.41928376 0.02929733 0.008804651
+#>  [9,] 0.6191732 0.05844734 0.29251359 0.02260502 0.007260820
+#> [10,] 0.6496785 0.04802082 0.26727091 0.02730883 0.007720958
+#> [11,] 0.6280323 0.09387841 0.23270651 0.03490241 0.010480378
+#> [12,] 0.6990724 0.08757314 0.16171961 0.04121815 0.010416660
+#> [13,] 0.7997885 0.07330343 0.08596063 0.03371380 0.007233662
+#> [14,] 0.6525667 0.10580592 0.15701452 0.07240076 0.012212109
+#> [15,] 0.7015870 0.09498607 0.11692112 0.07656344 0.009942341
+#> [16,] 0.7320997 0.07991339 0.12305394 0.05728349 0.007649503
+#> [17,] 0.6916920 0.06038794 0.16392352 0.07787558 0.006120979
+#> [18,] 0.6072167 0.06056874 0.22259650 0.10046129 0.009156792
+#> [19,] 0.6642734 0.06331756 0.20102513 0.06569597 0.005687953
 ```

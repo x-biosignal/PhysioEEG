@@ -132,5 +132,5 @@ pe_proc
 #> samplingRate: 500 Hz
 #> channels(19): Fp1, Fp2, F7, F3, Fz ...
 #> colData names(5): label, type, pos_x, pos_y, pos_z
-#> provenance: 1 steps
+#> provenance: 2 steps
 ```

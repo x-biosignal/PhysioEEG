@@ -51,7 +51,7 @@ eegConditionalGC(
 - method:
 
   MVAR estimator passed to
-  [`PhysioExperiment::mvarFit()`](https://x-biosignal.r-universe.dev/PhysioExperiment/reference/mvarFit.html)
+  [`PhysioExperiment::mvarFit()`](https://rdrr.io/pkg/PhysioExperiment/man/mvarFit.html)
   (default: `"ols"`).
 
 - assay_name:

@@ -25,7 +25,10 @@ eegSTFT(
 
 - window_sec:
 
-  Window length in seconds (default: 0.5).
+  Window length in seconds (default: 0.5). The rounded sample count is
+  increased to the next even number if odd. The resulting window must
+  fit the signal and contain at least four samples for a symmetric Hann
+  window, or two for other windows.
 
 - overlap:
 

@@ -34,7 +34,7 @@ eegForwardModel(
   models loaded on demand). The last four require the PhysioHeadModels
   package; the `"nyhead"` / `"fsaverage"` methods additionally require
   the corresponding dataset to have been downloaded (see
-  [`PhysioHeadModels::fetchNYHead`](https://rdrr.io/pkg/PhysioHeadModels/man/fetchNYHead.html)).
+  [`PhysioHeadModels::fetchNYHead`](https://x-biosignal.github.io/PhysioHeadModels/reference/fetchNYHead.html)).
 
 - n_sources:
 

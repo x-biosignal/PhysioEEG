@@ -38,16 +38,19 @@ eegQuickStart("erp")
 #> # 1. Create or load EEG data
 #> pe <- make_eeg_erp(n_epochs = 40, n_channels = 19, sr = 250)
 #> 
-#> # 2. Preprocess
-#> pe <- eegFilter(pe, lowcut = 0.1, highcut = 30)
-#> pe <- eegRereference(pe, ref_type = 'average')
+#> # 2. Detect and measure the P300 in milliseconds
+#> components <- eegERPdetect(pe, component = 'P300')
+#> measurements <- eegERPmeasure(pe, window = c(250, 500), method = 'peak')
 #> 
-#> # 3. Detect and measure ERP components
-#> components <- eegERPdetect(pe)
-#> measurements <- eegERPmeasure(pe, components = 'P300')
+#> # 3. Separate the simulated target and standard epochs
+#> epochs <- SummarizedExperiment::assay(pe, 'raw')
+#> condition <- S4Vectors::metadata(pe)$conditions
+#> by_condition <- function(key) PhysioExperiment(
+#>   assays = list(raw = epochs[, , condition == key, drop = FALSE]),
+#>   colData = SummarizedExperiment::colData(pe), samplingRate = samplingRate(pe))
 #> 
-#> # 4. Statistical testing
-#> results <- eegERPtest(pe, conditions = metadata(pe)$conditions)
+#> # 4. Compare the two conditions using a short demonstration run
+#> results <- eegERPtest(by_condition('target'), by_condition('standard'), n_perm = 99)
 #> 
 #> # 5. Visualize
 #> # eegPlotERP(pe, channels = c('Fz', 'Cz', 'Pz'))

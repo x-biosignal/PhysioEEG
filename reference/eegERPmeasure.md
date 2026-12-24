@@ -2,7 +2,11 @@
 
 Measures ERP amplitude in a specified time window using peak, mean, or
 adaptive mean methods. For epoched (3D) data, averages across epochs
-first.
+first. Only samples within the closed measurement window are used for
+peak selection. An empty window or a non-finite amplitude in the
+selected waveform raises an error. Use
+`assay_name = "baseline_corrected"` to measure the output of
+[`eegERPbaseline()`](https://x-biosignal.github.io/PhysioEEG/reference/eegERPbaseline.md).
 
 ## Usage
 
@@ -38,12 +42,18 @@ eegERPmeasure(
 
 - epoch_start:
 
-  Start time of the epoch in milliseconds relative to stimulus onset.
-  Default is 0 (epoch starts at stimulus).
+  Start time of the epoch in milliseconds relative to stimulus onset. If
+  omitted, uses the sampled first time of an
+  [`eegEpoch()`](https://x-biosignal.github.io/PhysioEEG/reference/eegEpoch.md)
+  result, or 0 for an assay.
 
 - assay_name:
 
-  Input assay name (default: first assay).
+  An assay name or the latest
+  [`eegEpoch()`](https://x-biosignal.github.io/PhysioEEG/reference/eegEpoch.md)
+  output key. By default, uses those recorded epochs on a continuous
+  object, otherwise the first assay. Specify `"raw"` to measure the
+  original recording directly.
 
 ## Value
 

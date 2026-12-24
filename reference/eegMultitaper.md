@@ -4,7 +4,10 @@ Computes the multitaper power spectral density (PSD) estimate for
 multi-channel EEG data using Discrete Prolate Spheroidal Sequences
 (DPSS, Slepian tapers). The multitaper method provides an optimal
 bias-variance trade-off for spectral estimation compared to
-single-window methods.
+single-window methods. The one-sided PSD has units of squared input
+amplitude per Hz. Summing over frequencies and multiplying by the
+sampling rate divided by the sample count gives mean power weighted by
+the squared unit-energy tapers.
 
 ## Usage
 
@@ -41,18 +44,14 @@ eegMultitaper(
 
 - output_assay:
 
-  Name the result is stored under. Despite the argument's name this is a
-  key in
-  [`metadata`](https://rdrr.io/pkg/S4Vectors/man/Annotated-class.html),
-  NOT an assay: after the call `assay(x, "the value given")` does not
-  exist while `metadata(x)$the value given` holds the result (default:
-  `"the value given"`). (default: `"multitaper_psd"`).
+  Metadata key for the one-sided PSD matrix (default:
+  `"multitaper_psd"`).
 
 ## Value
 
 Modified PhysioExperiment with:
 
-- PSD matrix (frequencies x channels) in `output_assay`
+- PSD matrix (frequencies x channels) in `metadata(x)[[output_assay]]`
 
 - Frequency vector and taper parameters in `metadata(x)$multitaper`, a
   list containing `frequencies` (numeric vector), `bandwidth` (numeric

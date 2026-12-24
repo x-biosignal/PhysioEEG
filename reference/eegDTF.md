@@ -4,7 +4,7 @@ Estimates frequency-resolved directed connectivity between EEG channels
 with the Directed Transfer Function (Kaminski & Blinowska 1991),
 computed from the transfer function \\H(f)\\ of a multivariate
 autoregressive (MVAR) model fitted with
-[`PhysioExperiment::mvarFit()`](https://x-biosignal.r-universe.dev/PhysioExperiment/reference/mvarFit.html).
+[`PhysioExperiment::mvarFit()`](https://rdrr.io/pkg/PhysioExperiment/man/mvarFit.html).
 Because \\H(f)\\ inverts the whole VAR system, DTF reflects both direct
 and indirect pathways. The (default) normalized DTF satisfies \\\sum_j
 \mathrm{DTF}\_{ij}(f)^2 = 1\\ for each target \\i\\ (inflow
@@ -57,7 +57,7 @@ eegDTF(
 - method:
 
   MVAR estimator passed to
-  [`PhysioExperiment::mvarFit()`](https://x-biosignal.r-universe.dev/PhysioExperiment/reference/mvarFit.html)
+  [`PhysioExperiment::mvarFit()`](https://rdrr.io/pkg/PhysioExperiment/man/mvarFit.html)
   (default: `"ols"`).
 
 - assay_name:
@@ -82,7 +82,7 @@ Cybernetics, 65(3), 203-210.
 [`eegPDC()`](https://x-biosignal.github.io/PhysioEEG/reference/eegPDC.md),
 [`eegConditionalGC()`](https://x-biosignal.github.io/PhysioEEG/reference/eegConditionalGC.md),
 [`eegConnectivityMatrix()`](https://x-biosignal.github.io/PhysioEEG/reference/eegConnectivityMatrix.md),
-[`PhysioExperiment::mvarFit()`](https://x-biosignal.r-universe.dev/PhysioExperiment/reference/mvarFit.html)
+[`PhysioExperiment::mvarFit()`](https://rdrr.io/pkg/PhysioExperiment/man/mvarFit.html)
 
 ## Examples
 

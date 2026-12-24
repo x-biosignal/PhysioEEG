@@ -5,7 +5,7 @@ component and **periodic** (oscillatory) peaks, following the specparam
 / FOOOF model (Donoghue et al. 2020). The aperiodic exponent is a widely
 used index of the excitation/inhibition balance and cortical state.
 Delegates the fit to
-[`PhysioAnalysis::specparam()`](https://x-biosignal.r-universe.dev/PhysioAnalysis/reference/specparam.html).
+[`PhysioAnalysis::specparam()`](https://rdrr.io/pkg/PhysioAnalysis/man/specparam.html).
 
 ## Usage
 
